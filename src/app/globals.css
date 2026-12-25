@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-foreground: var(--info-soft-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
+  --color-brand-espresso: var(--brand-espresso);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-beige: var(--brand-beige);
+  --color-brand-taupe: var(--brand-taupe);
+  --color-brand-brown: var(--brand-brown);
+  --color-brand-black: var(--brand-black);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-hover: var(--brand-orange-hover);
+  --color-brand-orange-active: var(--brand-orange-active);
+  --color-brand-orange-soft: var(--brand-orange-soft);
+  --color-brand-forest: var(--brand-forest);
+  --color-brand-forest-soft: var(--brand-forest-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-hover: var(--brand-green-hover);
+  --color-brand-green-active: var(--brand-green-active);
+  --color-brand-green-soft: var(--brand-green-soft);
+  --color-brand-green-softer: var(--brand-green-softer);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-lime-soft: var(--brand-lime-soft);
+  --color-brand-lime-deep: var(--brand-lime-deep);
+  --color-brand-border-mint: var(--brand-border-mint);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-heading: var(--footer-heading);
+  --color-footer-body: var(--footer-body);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-hover: var(--footer-hover);
+  --color-footer-border: var(--footer-border);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Editorial palette */
+  --brand-espresso: #1e1411;
+  --brand-cream: #f3ebdd;
+  --brand-beige: #dacfbf;
+  --brand-taupe: #8c7f73;
+  --brand-brown: #2b1c17;
+  --brand-black: #17100c;
+  --brand-orange: #ff6a2b;
+  --brand-orange-hover: #e8541b;
+  --brand-orange-active: #c74314;
+  --brand-orange-soft: #fbede2;
+
+  /* Legacy aliases kept for existing component classes */
+  --brand-green: #ff6a2b;
+  --brand-green-hover: #e8541b;
+  --brand-green-active: #c74314;
+  --brand-green-soft: #fbede2;
+  --brand-green-softer: #efe6d9;
+  --brand-lime: #8c7f73;
+  --brand-lime-soft: #ede4d7;
+  --brand-lime-deep: #5f5349;
+  --brand-forest: #2b1c17;
+  --brand-forest-soft: #b9a896;
+  --brand-border-mint: #dacfbf;
+  --brand-ink: #1e1411;
+
+  /* Semantic surfaces and text */
+  --background: var(--brand-cream);
+  --foreground: var(--brand-ink);
+  --card: #ffffff;
+  --card-foreground: var(--brand-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-orange);
+  --primary-foreground: var(--brand-black);
+  --primary-hover: var(--brand-orange-hover);
+  --primary-active: var(--brand-orange-active);
+  --secondary: var(--brand-lime-soft);
+  --secondary-foreground: var(--brand-lime-deep);
+  --secondary-hover: #dfcfc0;
+  --muted: #ede4d7;
+  --muted-foreground: #6b5d52;
+  --accent: var(--brand-orange);
+  --accent-foreground: var(--brand-black);
+  --accent-soft: var(--brand-orange-soft);
+  --accent-soft-foreground: #8a3a14;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --success: #2f6b4f;
+  --success-foreground: #ffffff;
+  --success-soft: #e6ede6;
+  --success-soft-foreground: #2c4a38;
+  --warning: #a65a16;
+  --warning-foreground: #17100c;
+  --warning-soft: #f7e7d3;
+  --warning-soft-foreground: #6b4412;
+  --info: #2f5d7a;
+  --info-foreground: #ffffff;
+  --info-soft: #e4eae9;
+  --info-soft-foreground: #23414f;
+  --border: #e2d7c7;
+  --input: #d8ccbc;
+  --ring: var(--brand-orange);
+  --selected: #fbede2;
+  --selected-foreground: #7a3412;
+
+  /* Mandatory dark brown footer */
+  --footer-bg: #2b1c17;
+  --footer-heading: #ffffff;
+  --footer-body: #dacfbf;
+  --footer-muted: #8c7f73;
+  --footer-hover: #ff6a2b;
+  --footer-border: #49382f;
+}
+
+.dark {
+  --brand-espresso: #1e1411;
+  --brand-cream: #f3ebdd;
+  --brand-beige: #dacfbf;
+  --brand-taupe: #8c7f73;
+  --brand-brown: #2b1c17;
+  --brand-black: #17100c;
+  --brand-orange: #ff6a2b;
+  --brand-orange-hover: #ff8b55;
+  --brand-orange-active: #e8541b;
+  --brand-orange-soft: #3a241a;
+
+  /* Legacy aliases kept for existing component classes */
+  --brand-green: #ff6a2b;
+  --brand-green-hover: #ff8b55;
+  --brand-green-active: #e8541b;
+  --brand-green-soft: #3a241a;
+  --brand-green-softer: #241712;
+  --brand-lime: #b9a896;
+  --brand-lime-soft: #33241d;
+  --brand-lime-deep: #b9a896;
+  --brand-forest: #2b1c17;
+  --brand-forest-soft: #b9a896;
+  --brand-border-mint: #3a2a22;
+  --brand-ink: #f3ebdd;
+
+  --background: #17100c;
+  --foreground: #f3ebdd;
+  --card: #1e1411;
+  --card-foreground: #f3ebdd;
+  --popover: #241712;
+  --popover-foreground: #f3ebdd;
+  --primary: var(--brand-orange);
+  --primary-foreground: var(--brand-black);
+  --primary-hover: var(--brand-orange-hover);
+  --primary-active: var(--brand-orange-active);
+  --secondary: var(--brand-lime-soft);
+  --secondary-foreground: var(--brand-lime-deep);
+  --secondary-hover: #423026;
+  --muted: #2a1e18;
+  --muted-foreground: #b9a896;
+  --accent: var(--brand-orange);
+  --accent-foreground: var(--brand-black);
+  --accent-soft: var(--brand-orange-soft);
+  --accent-soft-foreground: #ffb08a;
+  --destructive: #f87171;
+  --destructive-foreground: #17100c;
+  --success: #7fb89b;
+  --success-foreground: #17100c;
+  --success-soft: #1e2e24;
+  --success-soft-foreground: #b9d8c4;
+  --warning: #e3b26b;
+  --warning-foreground: #17100c;
+  --warning-soft: #33271a;
+  --warning-soft-foreground: #f0d9ae;
+  --info: #8fb6d6;
+  --info-foreground: #17100c;
+  --info-soft: #1e2a33;
+  --info-soft-foreground: #b9d0e0;
+  --border: #3a2a22;
+  --input: #4a382c;
+  --ring: var(--brand-orange);
+  --selected: #3a241a;
+  --selected-foreground: #ffb08a;
+
+  --footer-bg: #2b1c17;
+  --footer-heading: #ffffff;
+  --footer-body: #dacfbf;
+  --footer-muted: #8c7f73;
+  --footer-hover: #ff6a2b;
+  --footer-border: #49382f;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
