@@ -1,0 +1,83 @@
+.uiverse-social-wrapper {
+  display: inline-flex;
+  list-style: none;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: inherit;
+}
+
+.uiverse-social-item {
+  position: relative;
+  background: var(--card);
+  border-radius: 50%;
+  margin: 10px;
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--brand-ink);
+  transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.uiverse-social-tooltip {
+  position: absolute;
+  top: 0;
+  font-size: 14px;
+  background: var(--popover);
+  color: var(--foreground);
+  padding: 5px 8px;
+  border-radius: 5px;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.uiverse-social-tooltip::before {
+  position: absolute;
+  content: "";
+  height: 8px;
+  width: 8px;
+  background: var(--popover);
+  bottom: -3px;
+  left: 50%;
+  transform: translate(-50%) rotate(45deg);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.uiverse-social-item:hover,
+.uiverse-social-item:focus-visible,
+.uiverse-social-item:hover .uiverse-social-tooltip,
+.uiverse-social-item:focus-visible .uiverse-social-tooltip,
+.uiverse-social-item:hover .uiverse-social-tooltip::before,
+.uiverse-social-item:focus-visible .uiverse-social-tooltip::before {
+  background: var(--social-hover-color, #f97316);
+  color: #fff;
+}
+
+.uiverse-social-item:hover span,
+.uiverse-social-item:hover .uiverse-social-tooltip,
+.uiverse-social-item:focus-visible span,
+.uiverse-social-item:focus-visible .uiverse-social-tooltip {
+  text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+}
+
+
+.uiverse-social-item:hover .uiverse-social-tooltip,
+.uiverse-social-item:focus-visible .uiverse-social-tooltip {
+  top: -45px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.uiverse-social-tooltip {
+  visibility: hidden;
+}
