@@ -1,0 +1,11 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "servers": {
+      "originkit": {
+        "type": "remote",
+        "url": "https://mcp.originkit.dev/mcp"
+      }
+    }
+  }
+}
