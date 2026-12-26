@@ -75,10 +75,11 @@ test("new admin API helpers target real admin endpoints and methods", async () =
     await setAdminOrderStatus("o1", "shipped");
     await refundAdminOrder("o1");
 
+    const parseUrl = (value) => new URL(value, "http://localhost:3000");
     assert.match(requests[0].url, /\/api\/admin\/notifications$/);
-    assert.equal(new URL(requests[1].url).searchParams.get("q"), "cs_test");
-    assert.equal(new URL(requests[2].url).searchParams.get("method"), "stripe");
-    assert.equal(new URL(requests[3].url).searchParams.get("rating"), "5");
+    assert.equal(parseUrl(requests[1].url).searchParams.get("q"), "cs_test");
+    assert.equal(parseUrl(requests[2].url).searchParams.get("method"), "stripe");
+    assert.equal(parseUrl(requests[3].url).searchParams.get("rating"), "5");
     assert.equal(requests[4].options.method, "POST");
     assert.match(requests[4].url, /\/api\/admin\/users\/u1\/promote$/);
     assert.equal(requests[5].options.method, "POST");

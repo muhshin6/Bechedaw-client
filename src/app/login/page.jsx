@@ -59,6 +59,7 @@ export default function LoginPage() {
   const onSubmit = async (values) => {
     try {
       const result = await login(values);
+      
       toast.success("Signed in successfully.");
       router.replace(roleDestination(result?.user?.role));
     } catch (error) {

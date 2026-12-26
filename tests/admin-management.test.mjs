@@ -29,7 +29,7 @@ test("admin management API helpers call user and analytics endpoints", async () 
     const listed = await getAdminUsers({ q: "sam", role: "buyer", page: 2, limit: 10 });
     assert.equal(listed.users[0].id, "user-1");
     assert.equal(listed.pagination.page, 2);
-    const listUrl = new URL(requests[0].url);
+    const listUrl = new URL(requests[0].url, "http://localhost:3000");
     assert.equal(listUrl.pathname, "/api/admin/users");
     assert.equal(listUrl.searchParams.get("q"), "sam");
     assert.equal(listUrl.searchParams.get("role"), "buyer");
