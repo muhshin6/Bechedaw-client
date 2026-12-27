@@ -1,9 +1,9 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, ShoppingBag } from "lucide-react";
 import {
   FeaturedListingsSection,
@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import { getCategories, getCategoryListings, getListings } from "@/lib/listings.js";
 import { getListingReviews } from "@/lib/reviews.js";
+import { useParallax } from "@/lib/animations.js";
 
 // Staggered fade-rise for the hero, played once on load (it is above the fold).
 const heroReveal = (delay) => ({
@@ -36,6 +37,14 @@ export default function Home() {
   const [loadingCategories, setLoadingCategories] = useState(true);
   const [listingsError, setListingsError] = useState(null);
   const [loadingTestimonials, setLoadingTestimonials] = useState(true);
+
+  const heroRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+  // Gentle downward drift of the desktop hero visual as the section scrolls away.
+  const heroVisualY = useParallax(heroRef, {
+    range: reduceMotion ? [0, 0] : [0, 24],
+    offset: ["start start", "end start"],
+  });
 
   const loadHomeData = useCallback(async () => {
     setLoadingListings(true);
@@ -127,9 +136,10 @@ export default function Home() {
       <div className="mx-auto max-w-7xl space-y-12 px-4 pt-10 pb-12 sm:px-6 lg:px-8">
         <section
           aria-labelledby="hero-title"
+          ref={heroRef}
           className="relative isolate min-h-[44rem] overflow-hidden rounded-[1.5rem] bg-brand-forest sm:min-h-[36rem] lg:min-h-[32rem]"
         >
-          <div className="absolute inset-0 hidden md:block">
+          <motion.div className="absolute inset-0 hidden md:block" style={{ y: heroVisualY }}>
             <Image
               src="/images/hero-marketplace.jpg"
               alt=""
@@ -139,7 +149,7 @@ export default function Home() {
               className="object-cover object-[58%_center]"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-brand-black via-brand-forest/95 via-45% to-brand-forest/10 to-85%" />
-          </div>
+          </motion.div>
           <div className="absolute right-0 bottom-0 left-0 h-[42%] md:hidden">
             <Image
               src="/images/hero-marketplace.jpg"
