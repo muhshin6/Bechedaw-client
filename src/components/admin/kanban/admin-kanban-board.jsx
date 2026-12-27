@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card.jsx";
-import { ConfirmDialog } from "@/components/admin/admin-shared.jsx";
+import { ADMIN_PANEL_CLASS, ConfirmDialog } from "@/components/admin/admin-shared.jsx";
 import { AdminErrorState } from "@/components/admin/admin-shared.jsx";
 import {
   itemId,
@@ -104,7 +104,7 @@ export function AdminKanbanBoard({
   };
 
   return (
-    <Card className="overflow-hidden">
+    <Card className={`overflow-hidden ${ADMIN_PANEL_CLASS}`}>
       {toolbar}
       {loading && !groups ? (
         <KanbanLoadingSkeleton columns={skeletonColumns} />

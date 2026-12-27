@@ -15,6 +15,7 @@ import {
   getAdminTransactionsCsvUrl,
 } from "@/lib/admin.js";
 import {
+  ADMIN_PANEL_CLASS,
   AdminErrorState,
   AdminPagination,
   AdminStateCard,
@@ -159,7 +160,7 @@ export function TransactionsManager() {
             detail: "Matching current filters",
           },
         ].map((metric) => (
-          <Card key={metric.label}>
+          <Card key={metric.label} className={ADMIN_PANEL_CLASS}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardDescription className="text-xs font-medium">{metric.label}</CardDescription>
               <metric.icon className="size-4 text-muted-foreground" />
@@ -172,7 +173,7 @@ export function TransactionsManager() {
         ))}
       </div>
 
-      <Card>
+      <Card className={ADMIN_PANEL_CLASS}>
         <CardHeader className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">

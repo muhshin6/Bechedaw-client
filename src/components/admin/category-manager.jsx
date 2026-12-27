@@ -15,6 +15,7 @@ import {
   uploadAdminImage,
 } from "@/lib/admin.js";
 import {
+  ADMIN_PANEL_CLASS,
   AdminErrorState,
   AdminPagination,
   AdminStateCard,
@@ -212,7 +213,7 @@ export function CategoryManager() {
   };
 
   return (
-    <Card>
+    <Card className={ADMIN_PANEL_CLASS}>
       <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle className="flex items-center gap-2">

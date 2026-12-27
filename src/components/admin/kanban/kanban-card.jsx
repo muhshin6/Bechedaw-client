@@ -37,7 +37,7 @@ export function AdminKanbanCard({
       }}
       onDragEnd={onDragEnd}
       className={cn(
-        "rounded-lg border bg-card p-3 shadow-xs transition-all",
+        "rounded-lg border bg-card p-3 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md",
         validTargets.length ? "cursor-grab active:cursor-grabbing" : "cursor-default",
         dragging && "opacity-40",
         busy && "pointer-events-none opacity-60",

@@ -54,7 +54,11 @@ const STATUS_VARIANT = {
   rejected: "destructive",
 };
 
-const canMove = (from, to) => Boolean(SELLER_TRANSITIONS[from]?.includes(to));
+// rejected → approved is composed client-side (reconsider + approve) because the
+// server only accepts one lifecycle step per request.
+const canMove = (from, to) =>
+  Boolean(SELLER_TRANSITIONS[from]?.includes(to)) ||
+  (from === "rejected" && to === "approved");
 
 const confirmFor = (item, from, to) => {
   if (from === "pending" && to === "approved") {
@@ -87,6 +91,13 @@ const confirmFor = (item, from, to) => {
       confirmLabel: "Reconsider",
     };
   }
+  if (from === "rejected" && to === "approved") {
+    return {
+      title: "Restore rejected seller?",
+      description: `"${item.user?.name || item.businessName}" will be un-rejected and restored with approved seller access immediately.`,
+      confirmLabel: "Restore seller",
+    };
+  }
   return null;
 };
 
@@ -103,7 +114,7 @@ export function SellersKanban() {
   const [applicationLoading, setApplicationLoading] = useState(false);
   const [sellerId, setSellerId] = useState(null);
   const [banTarget, setBanTarget] = useState(null);
-  const [detailReview, setDetailReview] = useState(null);
+  const [detailAction, setDetailAction] = useState(null); // { from, to }
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -150,6 +161,11 @@ export function SellersKanban() {
     } else if (from === "rejected" && to === "pending") {
       await reconsiderAdminApplication(item.id);
       message = "Application returned to pending review.";
+    } else if (from === "rejected" && to === "approved") {
+      // Un-reject: reconsider into pending, then approve — two server-validated steps.
+      await reconsiderAdminApplication(item.id);
+      await reviewAdminApplication(item.id, "approved");
+      message = "Seller restored to approved access.";
     } else {
       throw new Error("That status transition is not allowed.");
     }
@@ -171,17 +187,17 @@ export function SellersKanban() {
     }
   };
 
-  const handleDetailReview = async () => {
-    if (!detailReview || !application) return;
+  const handleDetailAction = async () => {
+    if (!detailAction || !application) return;
     setBusy(true);
     try {
-      await performMove(application, "pending", detailReview);
+      await performMove(application, detailAction.from, detailAction.to);
       if (applicationId === application.id) {
         setApplication(await getAdminApplication(application.id));
       }
-      setDetailReview(null);
+      setDetailAction(null);
     } catch (err) {
-      toast.error(err.message || "Unable to review application.");
+      toast.error(err.message || "Unable to update the application.");
     } finally {
       setBusy(false);
     }
@@ -279,9 +295,14 @@ export function SellersKanban() {
             </>
           ) : null}
           {from === "rejected" ? (
-            <Button variant="outline" size="xs" onClick={() => move(item, "pending")}>
-              <RotateCcw className="size-3.5" /> Reconsider
-            </Button>
+            <>
+              <Button variant="outline" size="xs" onClick={() => move(item, "pending")}>
+                <RotateCcw className="size-3.5" /> Reconsider
+              </Button>
+              <Button variant="secondary" size="xs" onClick={() => move(item, "approved")}>
+                <CheckCircle2 className="size-3.5 text-success" /> Restore
+              </Button>
+            </>
           ) : null}
           {from === "approved" ? (
             <>
@@ -351,8 +372,9 @@ export function SellersKanban() {
         }
         footer={
           <p className="text-xs text-muted-foreground">
-            Approving or rejecting an application syncs the user's seller access. Suspending a seller
-            bans their account without deleting their listings.
+            Approving or rejecting an application syncs the user's seller access. Rejected sellers
+            can be reconsidered into the pending queue or restored directly to approved. Suspending
+            a seller bans their account without deleting their listings.
           </p>
         }
       />
@@ -389,11 +411,27 @@ export function SellersKanban() {
               <DetailRow label="Reviewed at">{formatAdminDate(application.reviewedAt)}</DetailRow>
               {application.status === "pending" ? (
                 <div className="flex flex-wrap justify-end gap-2 border-t pt-3">
-                  <Button variant="outline" onClick={() => setDetailReview("rejected")}>
+                  <Button
+                    variant="outline"
+                    onClick={() => setDetailAction({ from: "pending", to: "rejected" })}
+                  >
                     <XCircle className="size-4 text-destructive" /> Reject
                   </Button>
-                  <Button onClick={() => setDetailReview("approved")}>
+                  <Button onClick={() => setDetailAction({ from: "pending", to: "approved" })}>
                     <CheckCircle2 className="size-4" /> Approve
+                  </Button>
+                </div>
+              ) : null}
+              {application.status === "rejected" ? (
+                <div className="flex flex-wrap justify-end gap-2 border-t pt-3">
+                  <Button
+                    variant="outline"
+                    onClick={() => setDetailAction({ from: "rejected", to: "pending" })}
+                  >
+                    <RotateCcw className="size-4" /> Reconsider
+                  </Button>
+                  <Button onClick={() => setDetailAction({ from: "rejected", to: "approved" })}>
+                    <ShieldCheck className="size-4" /> Restore
                   </Button>
                 </div>
               ) : null}
@@ -411,17 +449,31 @@ export function SellersKanban() {
       />
 
       <ConfirmDialog
-        open={Boolean(detailReview)}
-        onOpenChange={(open) => !busy && !open && setDetailReview(null)}
-        title={detailReview === "approved" ? "Approve application?" : "Reject application?"}
-        description={
-          detailReview === "approved"
-            ? "The applicant will become an approved seller and can publish listings."
-            : "The applicant will be marked rejected and cannot publish listings."
+        open={Boolean(detailAction)}
+        onOpenChange={(open) => !busy && !open && setDetailAction(null)}
+        title={
+          (detailAction && application
+            ? confirmFor(application, detailAction.from, detailAction.to)?.title
+            : null) || "Confirm status change"
         }
-        confirmLabel={detailReview === "approved" ? "Approve" : "Reject"}
-        destructive={detailReview === "rejected"}
-        onConfirm={handleDetailReview}
+        description={
+          detailAction && application
+            ? confirmFor(application, detailAction.from, detailAction.to)?.description
+            : undefined
+        }
+        confirmLabel={
+          (detailAction && application
+            ? confirmFor(application, detailAction.from, detailAction.to)?.confirmLabel
+            : null) || "Confirm"
+        }
+        destructive={
+          Boolean(
+            detailAction &&
+              application &&
+              confirmFor(application, detailAction.from, detailAction.to)?.destructive
+          )
+        }
+        onConfirm={handleDetailAction}
         pending={busy}
       />
 

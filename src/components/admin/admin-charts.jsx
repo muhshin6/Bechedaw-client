@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card.jsx";
+import { cn } from "@/lib/utils.js";
 
 const SERIES_META = {
   total: { label: "Total", color: "bg-brand-orange" },
@@ -44,16 +45,41 @@ const STATUS_LABELS = {
   refunded: "Refunded",
 };
 
-export function MonthlyTrendChart({ title, description, rows = [], keys = ["total"] }) {
+const PANEL_CLASS = "rounded-2xl border-border/70 shadow-sm";
+
+function ChartHeading({ icon: Icon, title, rangeLabel }) {
+  return (
+    <div className="flex w-full flex-wrap items-center justify-between gap-2">
+      <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-primary">
+          <Icon className="size-4" />
+        </span>
+        {title}
+      </CardTitle>
+      {rangeLabel ? (
+        <span className="inline-flex items-center rounded-lg bg-brand-orange px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm shadow-brand-orange/20">
+          {rangeLabel}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+export function MonthlyTrendChart({
+  title,
+  description,
+  rows = [],
+  keys = ["total"],
+  className,
+  rangeLabel,
+}) {
   const max = Math.max(1, ...rows.flatMap((row) => keys.map((key) => Number(row[key] || 0))));
   const hasData = rows.some((row) => keys.some((key) => Number(row[key] || 0) > 0));
 
   return (
-    <Card className="flex flex-col">
+    <Card className={cn("flex flex-col", PANEL_CLASS, className)}>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-sm font-semibold">
-          <BarChart3 className="size-4 text-primary" /> {title}
-        </CardTitle>
+        <ChartHeading icon={BarChart3} title={title} rangeLabel={rangeLabel} />
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-end">
@@ -110,14 +136,18 @@ export function MonthlyTrendChart({ title, description, rows = [], keys = ["tota
   );
 }
 
-export function StatusDistributionChart({ title, description, items = [], emptyLabel }) {
+export function StatusDistributionChart({
+  title,
+  description,
+  items = [],
+  emptyLabel,
+  className,
+}) {
   const total = items.reduce((sum, item) => sum + (item.count || 0), 0);
   return (
-    <Card className="flex flex-col">
+    <Card className={cn("flex flex-col", PANEL_CLASS, className)}>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-sm font-semibold">
-          <PieChart className="size-4 text-primary" /> {title}
-        </CardTitle>
+        <ChartHeading icon={PieChart} title={title} />
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>

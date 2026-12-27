@@ -25,6 +25,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog.jsx";
 import { Skeleton } from "@/components/ui/skeleton.jsx";
+import { cn } from "@/lib/utils.js";
+
+/** Shared panel styling so every admin surface matches the overview cards. */
+export const ADMIN_PANEL_CLASS = "rounded-2xl border-border/70 shadow-sm";
 
 export const formatAdminDate = (value, options = {}) => {
   if (!value) return "—";
@@ -97,7 +101,7 @@ export function AdminStateCard({
   tone = "default",
 }) {
   return (
-    <Card className="mx-auto max-w-lg text-center">
+    <Card className={cn("mx-auto max-w-lg text-center", ADMIN_PANEL_CLASS)}>
       <CardHeader className="items-center">
         <div
           className={
