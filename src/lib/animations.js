@@ -32,7 +32,7 @@ export const fadeRise = {
 /** Parent wrapper: plays variant children in sequence when it enters view. */
 export const staggerContainer = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.04, delayChildren: 0.02 } },
 };
 
 /** Child of staggerContainer for grid items (cards, steps, category chips). */
@@ -51,11 +51,11 @@ export const staggerItem = {
  * so the <img> itself — including its onError fallback — stays untouched.
  */
 export const imageReveal = {
-  hidden: { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
+  hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
-    clipPath: "inset(0% 0% 0% 0%)",
-    transition: { duration: 0.8, ease: EASE_PREMIUM },
+    y: 0,
+    transition: { duration: 0.4, ease: EASE_PREMIUM },
   },
 };
 

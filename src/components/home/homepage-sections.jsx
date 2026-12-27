@@ -26,12 +26,12 @@ import {
   UserPlus,
 } from "lucide-react";
 import { useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { Badge } from "@/components/ui/badge.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -97,6 +97,8 @@ function FeaturedListingCard({ listing }) {
           <img
             src={firstImage}
             alt={listing.title}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             onError={() => setImageFailed(true)}
           />
@@ -323,6 +325,8 @@ function CategoryThumbnail({ image, icon: Icon }) {
         <img
           src={image}
           alt=""
+          loading="lazy"
+          decoding="async"
           className="size-full object-cover"
           onError={() => setImageFailed(true)}
         />
@@ -515,10 +519,14 @@ export function TestimonialsSection({ testimonials, loading }) {
 }
 
 export function SellerCtaSection() {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.section id="contact" className="scroll-mt-24" {...sectionReveal}>
       <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-brand-forest px-6 py-10 text-brand-cream sm:px-10 sm:py-12 lg:px-14">
-        <div aria-hidden="true" className="absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-brand-cream/10 blur-2xl" />
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-brand-cream/10 blur-2xl"
+        />
         <div className="absolute -right-8 -bottom-16 -z-10 hidden rotate-[-12deg] text-brand-cream/10 sm:block">
           <ShoppingBag className="size-64" />
         </div>
@@ -528,9 +536,11 @@ export function SellerCtaSection() {
             <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Let your good things find a new home.</h2>
             <p className="mt-3 text-sm leading-6 text-brand-cream/80 sm:text-base">Create your seller account and connect with people looking for what you have.</p>
           </div>
-          <Button asChild size="lg" className="h-12 shrink-0 rounded-xl bg-brand-cream px-5 font-semibold text-brand-forest hover:bg-brand-cream-hover">
-            <Link href="/register">Start Selling <ArrowUpRight className="size-4" /></Link>
-          </Button>
+          <motion.div whileHover={reduceMotion ? undefined : { scale: 1.03 }} whileTap={reduceMotion ? undefined : { scale: 0.98 }}>
+            <Button asChild size="lg" className="h-12 shrink-0 rounded-xl bg-brand-cream px-5 font-semibold text-brand-forest hover:bg-brand-cream-hover">
+              <Link href="/register">Start Selling <ArrowUpRight className="size-4" /></Link>
+            </Button>
+          </motion.div>
         </div>
       </div>
     </motion.section>

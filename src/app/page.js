@@ -40,11 +40,8 @@ export default function Home() {
 
   const heroRef = useRef(null);
   const reduceMotion = useReducedMotion();
-  // Gentle downward drift of the desktop hero visual as the section scrolls away.
-  const heroVisualY = useParallax(heroRef, {
-    range: reduceMotion ? [0, 0] : [0, 24],
-    offset: ["start start", "end start"],
-  });
+  // Parallax temporarily disabled for scroll performance; keep layout/entrance intact.
+  const heroVisualY = 0;
 
   const loadHomeData = useCallback(async () => {
     setLoadingListings(true);
