@@ -38,7 +38,7 @@ import {
 } from "@/components/ui/card.jsx";
 import { Skeleton } from "@/components/ui/skeleton.jsx";
 import { CONDITION_LABELS, formatPrice } from "@/lib/listings.js";
-import { fadeRise, staggerContainer, staggerItem } from "@/lib/animations.js";
+import { fadeRise, imageReveal, staggerContainer, staggerItem } from "@/lib/animations.js";
 
 // Shared section reveal built on fadeRise; trigger/threshold stay per section.
 const sectionReveal = {
@@ -92,7 +92,7 @@ function FeaturedListingCard({ listing }) {
 
   return (
     <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-2xl border-brand-border-mint bg-card py-0 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-green/10">
-      <div className="relative aspect-[4/3] overflow-hidden bg-brand-green-softer">
+      <motion.div className="relative aspect-[4/3] overflow-hidden bg-brand-green-softer" variants={imageReveal}>
         {firstImage && !imageFailed ? (
           <img
             src={firstImage}
@@ -113,7 +113,7 @@ function FeaturedListingCard({ listing }) {
         <Badge variant="secondary" className="absolute top-3 right-3 bg-background/95 text-foreground shadow-sm">
           {CONDITION_LABELS[listing.condition] || listing.condition}
         </Badge>
-      </div>
+      </motion.div>
 
       <CardHeader className="gap-2 px-4 pt-4 pb-2 sm:px-5">
         <CardTitle className="line-clamp-1 text-base text-brand-ink">{listing.title}</CardTitle>
@@ -315,7 +315,10 @@ function CategoryThumbnail({ image, icon: Icon }) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <span className="flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-green-soft text-brand-green">
+    <motion.span
+      className="flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-green-soft text-brand-green"
+      variants={imageReveal}
+    >
       {image && !imageFailed ? (
         <img
           src={image}
@@ -326,7 +329,7 @@ function CategoryThumbnail({ image, icon: Icon }) {
       ) : (
         <Icon className="size-7 stroke-[1.6]" />
       )}
-    </span>
+    </motion.span>
   );
 }
 
