@@ -38,7 +38,17 @@ import {
 } from "@/components/ui/card.jsx";
 import { Skeleton } from "@/components/ui/skeleton.jsx";
 import { CONDITION_LABELS, formatPrice } from "@/lib/listings.js";
+import { fadeRise, staggerContainer, staggerItem } from "@/lib/animations.js";
 
+// Shared section reveal built on fadeRise; trigger/threshold stay per section.
+const sectionReveal = {
+  variants: fadeRise,
+  initial: "hidden",
+  whileInView: "visible",
+  viewport: { once: true, amount: 0.12 },
+};
+
+// TestimonialsSection can return null; its existing animation is left unchanged.
 const revealProps = {
   initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },
@@ -139,7 +149,7 @@ function FeaturedListingCard({ listing }) {
 
 export function FeaturedListingsSection({ listings, loading, error, usingLatestFallback, onRetry }) {
   return (
-    <motion.section id="browse" className="scroll-mt-24 space-y-6" {...revealProps}>
+    <motion.section id="browse" className="scroll-mt-24 space-y-6" {...sectionReveal}>
       <SectionHeading
         eyebrow="Worth a closer look"
         title="Featured listings"
@@ -179,20 +189,19 @@ export function FeaturedListingsSection({ listings, loading, error, usingLatestF
           </CardContent>
         </Card>
       ) : listings.length ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {listings.map((listing, index) => (
-            <motion.div
-              key={listing.id || listing._id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -4 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.35, delay: index * 0.06 }}
-            >
+        <motion.div
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
+        >
+          {listings.map((listing) => (
+            <motion.div key={listing.id || listing._id} variants={staggerItem} whileHover={{ y: -4 }}>
               <FeaturedListingCard listing={listing} />
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       ) : (
         <Card className="rounded-2xl border-dashed border-brand-border-mint bg-brand-green-softer">
           <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
@@ -238,7 +247,7 @@ const steps = [
 
 export function HowItWorksSection() {
   return (
-    <motion.section className="bg-brand-forest py-14 sm:py-20" {...revealProps}>
+    <motion.section className="bg-brand-forest py-14 sm:py-20" {...sectionReveal}>
       <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Simple from start to finish"
@@ -247,15 +256,18 @@ export function HowItWorksSection() {
           align="center"
           dark
         />
-        <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <motion.div
+          className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           {steps.map(({ title, description, icon: Icon }, index) => (
             <motion.article
               key={title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              variants={staggerItem}
               whileHover={{ y: -3 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: index * 0.07 }}
               className="flex flex-col items-center text-center"
             >
               <div className="relative">
@@ -270,7 +282,7 @@ export function HowItWorksSection() {
               <p className="mt-2 max-w-[15rem] text-[13px] leading-6 text-brand-cream/70">{description}</p>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </motion.section>
   );
@@ -322,7 +334,7 @@ export function PopularCategoriesSection({ categories, loading, categoryMeta = {
   const popular = getPopularCategories(categories);
 
   return (
-    <motion.section id="categories" className="scroll-mt-24 bg-brand-green-softer py-12 sm:py-16" {...revealProps}>
+    <motion.section id="categories" className="scroll-mt-24 bg-brand-green-softer py-12 sm:py-16" {...sectionReveal}>
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Find your kind of good"
@@ -348,8 +360,14 @@ export function PopularCategoriesSection({ categories, loading, categoryMeta = {
             ))}
           </div>
         ) : popular.length ? (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8">
-            {popular.map((category, index) => {
+          <motion.div
+            className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            {popular.map((category) => {
               const Icon = categoryIconFor(category.name);
               const id = category.id || String(category._id);
               const meta = categoryMeta[id] || {};
@@ -357,14 +375,7 @@ export function PopularCategoriesSection({ categories, loading, categoryMeta = {
               const image = meta.image || category.image;
 
               return (
-                <motion.div
-                  key={id}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -4 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.3, delay: index * 0.04 }}
-                >
+                <motion.div key={id} variants={staggerItem} whileHover={{ y: -4 }}>
                   <Link
                     href={`/listings?categoryId=${encodeURIComponent(id)}`}
                     className="group flex h-full flex-col items-center rounded-[1.25rem] bg-card px-3 py-4 text-center shadow-brand-green/5 transition-shadow hover:shadow-brand-green/10"
@@ -380,7 +391,7 @@ export function PopularCategoriesSection({ categories, loading, categoryMeta = {
                 </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         ) : (
           <Card className="rounded-2xl border-dashed">
             <CardContent className="py-7 text-center text-sm text-muted-foreground">Categories will appear here once they are published.</CardContent>
@@ -401,14 +412,20 @@ const benefits = [
 
 export function WhyChooseSection() {
   return (
-    <motion.section id="about" className="scroll-mt-24 space-y-6" {...revealProps}>
+    <motion.section id="about" className="scroll-mt-24 space-y-6" {...sectionReveal}>
       <SectionHeading
         eyebrow="A better way to buy and sell"
         title="Why choose Bechedaw.com?"
         description="Thoughtful tools and community standards make second-hand shopping feel simple."
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {benefits.map(({ title, description, icon: Icon, href }, index) => {
+      <motion.div
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
+        {benefits.map(({ title, description, icon: Icon, href }) => {
           const content = (
             <>
               <span className="flex size-11 items-center justify-center rounded-xl bg-brand-green-soft text-brand-green transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
@@ -421,14 +438,7 @@ export function WhyChooseSection() {
           );
 
           return (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -4 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.3, delay: index * 0.04 }}
-            >
+            <motion.div key={title} variants={staggerItem} whileHover={{ y: -4 }}>
               {href ? (
                 <Link href={href} className="group block h-full rounded-2xl border border-brand-border-mint bg-card p-5 shadow-sm transition-shadow hover:shadow-lg hover:shadow-brand-green/5">{content}</Link>
               ) : (
@@ -437,7 +447,7 @@ export function WhyChooseSection() {
             </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </motion.section>
   );
 }
@@ -503,7 +513,7 @@ export function TestimonialsSection({ testimonials, loading }) {
 
 export function SellerCtaSection() {
   return (
-    <motion.section id="contact" className="scroll-mt-24" {...revealProps}>
+    <motion.section id="contact" className="scroll-mt-24" {...sectionReveal}>
       <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-brand-forest px-6 py-10 text-brand-cream sm:px-10 sm:py-12 lg:px-14">
         <div aria-hidden="true" className="absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-brand-cream/10 blur-2xl" />
         <div className="absolute -right-8 -bottom-16 -z-10 hidden rotate-[-12deg] text-brand-cream/10 sm:block">
